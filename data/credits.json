@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "title": "Bossa Jazz",
+    "artist": "Löhstana David",
+    "album": "Soft & Slow 2",
+    "source": "Jamendo",
+    "sourceUrl": "https://www.jamendo.com/track/957463/bossa-jazz",
+    "license": "CC BY-NC-SA",
+    "licenseVersion": "3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "attribution": "“Bossa Jazz” by Löhstana David. Source: Jamendo. Licensed under CC BY-NC-SA 3.0. See the original track page for the creator's information.",
+    "artworkCredit": "",
+    "verified": false
+  },
+  {
+    "title": "Bossa Nova Beat",
+    "artist": "Kuzinmuzin",
+    "album": "Bossa Nova Beat",
+    "source": "Jamendo",
+    "sourceUrl": "https://www.jamendo.com/album/264216/bossa-nova-beat",
+    "license": "Not yet confirmed",
+    "licenseVersion": "",
+    "licenseUrl": "",
+    "attribution": "Artist: Kuzinmuzin. Album source: Jamendo. Confirm the individual recording's licence and track page before broadcasting.",
+    "artworkCredit": "",
+    "verified": false
+  }
+]
