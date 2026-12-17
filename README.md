@@ -6,10 +6,10 @@ A flat static site for Cloudflare Pages. No build step, no wrangler.toml, no Fun
 
 ```
 felix-radio/
-├── index.html          Home: player, music identity, schedule preview, credits link
+├── index.html          Home: player, music identity, schedule preview, current block, credits link
 ├── listen.html         Listen Live: large player
-├── programming.html    Daypart schedule (Pacific Time, highlights what's on now)
-├── about.html          About, influences, programming targets
+├── programming.html    Program schedule (Pacific Time, highlights what's on now)
+├── about.html          About the station and its sound
 ├── credits.html        Music credits and licensing (reads data/credits.json)
 ├── 404.html            Not-found page
 ├── favicon.svg
@@ -17,12 +17,10 @@ felix-radio/
 ├── css/
 │   └── style.css       All styles (felixfeger.com tokens, dark mode, mobile menu)
 ├── js/
-│   ├── config.js       STREAM URL, metadata endpoint, nav, dayparts, genre targets
+│   ├── config.js       STREAM URL, metadata endpoint, nav, program schedule
 │   └── app.js          Shell, single audio player, mini-player, page widgets
 └── data/
-    └── credits.json    Track credits (written by the automation)
-
-Also: _redirects, docs/, scripts/, tests/, automation/
+    └── credits.json    Track credits (edited by hand)
 ```
 
 ## Deploy (Cloudflare dashboard)
@@ -38,10 +36,10 @@ Local preview: `npx serve` in this folder (it supports the clean URLs like `/lis
 
 - Stream URL: `streamUrl` in `js/config.js`. It is the only place it appears.
 - Now-playing: `metadata` in `js/config.js`. Set `enabled: false` to turn it off. If it can't be read, the site shows "Now playing on Felix Radio".
-- Schedule hours and descriptions: `dayparts` in `js/config.js`.
+- Program names, hours and descriptions: `dayparts` in `js/config.js` (whole hours, Pacific Time). Also update the summaries in `about.html` if the format changes.
 
-## Music credits
+## Music and credits
 
-`data/credits.json` is updated by the music automation through `scripts/publish_credits.py`; don't add tracks by hand.
-Setup, manifest format and troubleshooting: [docs/FELIX_RADIO_GUIDE.md](docs/FELIX_RADIO_GUIDE.md).
-Test: `python3 tests/test_publish.py`
+Music is selected and programmed by hand. This repo holds only the website.
+
+Add credits to `data/credits.json` by hand, one object per track: `title`, `artist`, `album`, `source`, `sourceUrl`, `license`, `licenseVersion`, `licenseUrl`, `attribution`, `artworkCredit`, `verified`. Set `verified: true` only after checking the licence.
