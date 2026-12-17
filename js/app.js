@@ -24,7 +24,7 @@
   audio.volume = 0.5; if (audio.volume !== 0.5) root.classList.add("no-volume"); // iOS ignores script volume
   audio.volume = vol;
 
-  var S = { status: "idle", wanted: false, retries: 0, title: "", artist: "", metaTimer: null, metaFails: 0, timer: null };
+  var S = { status: "idle", wanted: false, retries: 0, title: "", artist: "", metaTimer: null, metaFails: 0, timer: null, watchdog: null, retrying: false };
   var MSG = {
     idle: "Press play to listen", connecting: "Connecting…", playing: "Live now", buffering: "Buffering…",
     reconnecting: "Connection lost. Reconnecting…", stopped: "Stopped",
@@ -33,28 +33,32 @@
   var SHORT = { error: "Couldn’t connect. Press play to retry." };
 
   function setStatus(s) { S.status = s; render(); var live = D.getElementById("live"); if (live) live.textContent = MSG[s]; }
+  // Give up on an attempt (or a stall) that hasn't produced sound in 15 seconds.
+  function watch() { clearTimeout(S.watchdog); S.watchdog = setTimeout(onFail, 15000); }
   function connect() {
+    S.retrying = false; watch();
     setStatus(S.retries ? "reconnecting" : "connecting");
     audio.src = R.streamUrl; audio.volume = vol;
     var p = audio.play();
-    if (p && p.catch) p.catch(function (e) { if (e && e.name === "AbortError") return; onFail(); });
+    if (p && p.catch) p.catch(function (e) { if (e && e.name === "AbortError") return; if (e && e.name === "NotAllowedError") return halt("stopped"); onFail(); });
   }
   function start() { S.wanted = true; S.retries = 0; connect(); }
   function halt(status) {
-    S.wanted = false; clearTimeout(S.timer); audio.pause(); audio.removeAttribute("src"); audio.load();
+    S.wanted = false; S.retrying = false; clearTimeout(S.watchdog); clearTimeout(S.timer); audio.pause(); audio.removeAttribute("src"); audio.load();
     stopMeta(); S.title = ""; S.artist = ""; setStatus(status);
   }
   function onFail() {
-    if (!S.wanted) return;
+    if (!S.wanted || S.retrying) return; // one failure can fire both "error" and play() rejection
+    clearTimeout(S.watchdog);
     if (S.retries < 3) {
-      S.retries++; setStatus("reconnecting"); audio.pause(); clearTimeout(S.timer);
+      S.retrying = true; S.retries++; setStatus("reconnecting"); audio.pause(); clearTimeout(S.timer);
       S.timer = setTimeout(function () { if (S.wanted) connect(); }, 1500 * S.retries);
     } else { halt("error"); }
   }
   function toggle() { if (S.wanted) halt("stopped"); else start(); }
 
-  audio.addEventListener("playing", function () { if (!S.wanted) return; S.retries = 0; setStatus("playing"); startMeta(); });
-  audio.addEventListener("waiting", function () { if (S.wanted && S.status === "playing") setStatus("buffering"); });
+  audio.addEventListener("playing", function () { if (!S.wanted) return; clearTimeout(S.watchdog); S.retries = 0; setStatus("playing"); startMeta(); });
+  audio.addEventListener("waiting", function () { if (S.wanted && S.status === "playing") { setStatus("buffering"); watch(); } });
   audio.addEventListener("error", function () { if (S.wanted && audio.getAttribute("src")) onFail(); });
   audio.addEventListener("ended", onFail);
 
