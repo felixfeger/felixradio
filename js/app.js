@@ -156,14 +156,30 @@
   /* ---------------- Page widgets ---------------- */
   function hourIn(tz) { var p = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", hourCycle: "h23" }).formatToParts(new Date()); return +p.filter(function (x) { return x.type === "hour"; })[0].value; }
   function fmtH(h) { h = h % 24; return (h % 12 || 12) + (h < 12 ? " AM" : " PM"); }
-  function markNow() {
+  function currentBlock() {
     var h = hourIn(R.timezone);
-    var now = R.dayparts.filter(function (d) { return d.start < d.end ? (h >= d.start && h < d.end) : (h >= d.start || h < d.end); })[0];
+    return R.dayparts.filter(function (d) { return d.start < d.end ? (h >= d.start && h < d.end) : (h >= d.start || h < d.end); })[0];
+  }
+  function timeRange(d) { return fmtH(d.start) + " – " + fmtH(d.end); }
+  function renderNowBlock(now) {
+    qa("[data-now-block]").forEach(function (box) {
+      if (!now) { box.textContent = ""; return; }
+      if (box.dataset.id === now.id) return;
+      box.dataset.id = now.id; box.textContent = "";
+      box.appendChild(el("p", "now-label", "On now"));
+      box.appendChild(el("h2", "now-name", now.name));
+      box.appendChild(el("p", "now-time", timeRange(now) + " Pacific Time"));
+      box.appendChild(el("p", "now-summary", now.summary));
+      var a = el("a", "now-link", "See the full schedule"); a.href = "/programming"; box.appendChild(a);
+    });
+  }
+  function markNow() {
+    var now = currentBlock();
     qa(".daypart").forEach(function (li) {
       var is = !!now && li.dataset.id === now.id; li.classList.toggle("is-now", is);
       var b = li.querySelector(".dp-now"); if (b) b.hidden = !is;
     });
-    qa("[data-now-block]").forEach(function (n) { n.hidden = !now; if (now) n.textContent = "Scheduled now: " + now.name + " · " + now.summary; });
+    renderNowBlock(now);
     qa("[data-la-time]").forEach(function (n) { n.textContent = new Intl.DateTimeFormat("en-US", { timeZone: R.timezone, hour: "numeric", minute: "2-digit" }).format(new Date()); });
   }
   function renderDayparts() {
@@ -171,9 +187,15 @@
       var full = box.dataset.dayparts === "full"; box.textContent = "";
       R.dayparts.forEach(function (d) {
         var li = el("li", "daypart"); li.dataset.id = d.id;
-        li.appendChild(el("div", "dp-time", fmtH(d.start) + " – " + fmtH(d.end)));
+        li.appendChild(el("div", "dp-time", timeRange(d)));
         var b = el("div"), h = el("h3", null, d.name), tag = el("span", "dp-now", "On now"); tag.hidden = true; h.appendChild(tag);
-        b.appendChild(h); b.appendChild(el("p", null, d.summary)); if (full) b.appendChild(el("p", "dp-feel", d.feel));
+        b.appendChild(h);
+        if (full) {
+          b.appendChild(el("p", null, d.description));
+          var ul = el("ul", "sounds"); d.sounds.forEach(function (t) { ul.appendChild(el("li", null, t)); }); b.appendChild(ul);
+        } else {
+          b.appendChild(el("p", null, d.summary));
+        }
         li.appendChild(b); box.appendChild(li);
       });
     });
@@ -193,7 +215,7 @@
     var list = rootEl.querySelector(".credit-list"), count = rootEl.querySelector(".credit-count"), q = rootEl.querySelector("input"), sel = rootEl.querySelector("select");
     function msg(t) { list.textContent = ""; list.appendChild(el("p", "empty", t)); count.textContent = ""; }
     fetch("/data/credits.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (rows) {
-      if (!Array.isArray(rows) || !rows.length) { rootEl.querySelector(".filters").hidden = true; return msg("Track credits are being added here as they are added. Check back soon."); }
+      if (!Array.isArray(rows) || !rows.length) { rootEl.querySelector(".filters").hidden = true; return msg("Track credits are being added as the music library grows. Check back soon."); }
       var lic = {}; rows.forEach(function (r) { if (r.license) lic[r.license] = 1; });
       Object.keys(lic).sort().forEach(function (l) { var o = el("option", null, l); o.value = l; sel.appendChild(o); });
       function draw() {
