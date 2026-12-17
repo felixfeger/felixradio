@@ -34,7 +34,6 @@
 
   function setStatus(s) { S.status = s; render(); var live = D.getElementById("live"); if (live) live.textContent = MSG[s]; }
   function connect() {
-    S.failing = false;
     setStatus(S.retries ? "reconnecting" : "connecting");
     audio.src = R.streamUrl; audio.volume = vol;
     var p = audio.play();
@@ -46,8 +45,7 @@
     stopMeta(); S.title = ""; S.artist = ""; setStatus(status);
   }
   function onFail() {
-    if (!S.wanted || S.failing) return;
-    S.failing = true;
+    if (!S.wanted) return;
     if (S.retries < 3) {
       S.retries++; setStatus("reconnecting"); audio.pause(); clearTimeout(S.timer);
       S.timer = setTimeout(function () { if (S.wanted) connect(); }, 1500 * S.retries);
@@ -59,9 +57,6 @@
   audio.addEventListener("waiting", function () { if (S.wanted && S.status === "playing") setStatus("buffering"); });
   audio.addEventListener("error", function () { if (S.wanted && audio.getAttribute("src")) onFail(); });
   audio.addEventListener("ended", onFail);
-  audio.addEventListener("pause", function () {
-    if (!audio.ended && !audio.error && (S.status === "playing" || S.status === "buffering")) halt("stopped");
-  });
 
   /* ---------------- Now playing metadata ---------------- */
   var M = R.metadata || {};
@@ -203,53 +198,34 @@
     });
   }
   function initCredits() {
-    var box = D.querySelector("[data-credits]"); if (!box) return;
-    var list = box.querySelector(".credit-list"), count = box.querySelector(".credit-count"), more = box.querySelector(".credit-more");
-    var q = box.querySelector("#cq"), src = box.querySelector("#cs"), lic = box.querySelector("#cl"), sort = box.querySelector("#co");
-    var PAGE = 50, limit = PAGE;
-    function msg(t) { list.textContent = ""; list.appendChild(el("p", "empty", t)); more.hidden = true; }
-    fetch("/data/credits.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (data) {
-      var rows = Array.isArray(data) ? data : data && data.tracks;
-      if (!Array.isArray(rows)) throw new Error();
-      rows = rows.filter(function (r) { return r && typeof r === "object"; });
-      if (!rows.length) { box.querySelector(".filters").hidden = true; return msg("Track credits are being added as the music library grows. Check back soon."); }
-      function licName(r) { return [r.license, r.licenseVersion].filter(Boolean).join(" "); }
-      function fill(sel, key) {
-        var seen = {}; rows.forEach(function (r) { if (r[key]) seen[r[key]] = 1; });
-        Object.keys(seen).sort().forEach(function (v) { var o = el("option", null, v); o.value = v; sel.appendChild(o); });
-      }
-      fill(src, "source"); fill(lic, "license");
-      function card(r) {
-        var c = el("article", "credit"), dl = el("dl"), ok = r.verificationStatus === "verified" || r.verified === true;
-        c.appendChild(el("h3", null, r.title || "Untitled")); c.appendChild(el("p", "by", r.artist || "Unknown artist"));
-        function row(k, v, url) {
-          if (!v) return; dl.appendChild(el("dt", null, k)); var dd = el("dd"), u = url && safeUrl(url);
-          if (u) { var a = el("a", null, v); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; dd.appendChild(a); } else dd.textContent = v; dl.appendChild(dd);
-        }
-        row("Source", r.source); row("Original track", r.sourceUrl && "View source page", r.sourceUrl);
-        row("Licence", licName(r), r.licenseUrl); row("Attribution", r.attribution); row("Artwork", r.artworkCredit); row("Date added", r.dateAdded);
-        c.appendChild(dl); c.appendChild(el("span", "badge" + (ok ? " ok" : ""), ok ? "Licence checked" : "Licence not yet verified"));
-        return c;
-      }
+    var rootEl = D.querySelector("[data-credits]"); if (!rootEl) return;
+    var list = rootEl.querySelector(".credit-list"), count = rootEl.querySelector(".credit-count"), q = rootEl.querySelector("input"), sel = rootEl.querySelector("select");
+    function msg(t) { list.textContent = ""; list.appendChild(el("p", "empty", t)); count.textContent = ""; }
+    fetch("/data/credits.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (rows) {
+      if (!Array.isArray(rows) || !rows.length) { rootEl.querySelector(".filters").hidden = true; return msg("Track credits are being added as the music library grows. Check back soon."); }
+      var lic = {}; rows.forEach(function (r) { if (r.license) lic[r.license] = 1; });
+      Object.keys(lic).sort().forEach(function (l) { var o = el("option", null, l); o.value = l; sel.appendChild(o); });
       function draw() {
-        var term = q.value.trim().toLowerCase();
-        var found = rows.filter(function (r) {
-          return (!src.value || r.source === src.value) && (!lic.value || r.license === lic.value) &&
-            (!term || ((r.title || "") + " " + (r.artist || "")).toLowerCase().indexOf(term) >= 0);
+        var term = q.value.trim().toLowerCase(), want = sel.value, n = 0; list.textContent = "";
+        rows.forEach(function (r) {
+          if (want && r.license !== want) return;
+          if (term && (String(r.title) + " " + String(r.artist)).toLowerCase().indexOf(term) < 0) return;
+          n++; var c = el("article", "credit"); c.appendChild(el("h3", null, r.title || "Untitled")); c.appendChild(el("p", "by", r.artist || "Unknown artist"));
+          var dl = el("dl");
+          function row(k, v, url) {
+            if (!v) return; dl.appendChild(el("dt", null, k)); var dd = el("dd"), u = url && safeUrl(url);
+            if (u) { var a = el("a", null, v); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; dd.appendChild(a); } else dd.textContent = v; dl.appendChild(dd);
+          }
+          row("Source", r.source, r.sourceUrl);
+          row("Licence", [r.license, r.licenseVersion].filter(Boolean).join(" "), r.licenseUrl);
+          row("Attribution", r.attribution); row("Artwork", r.artworkCredit);
+          c.appendChild(dl); c.appendChild(el("span", "badge" + (r.verified === true ? " ok" : ""), r.verified === true ? "Licence checked" : "Licence not yet verified"));
+          list.appendChild(c);
         });
-        found.sort(function (a, b) {
-          var t = String(a.title || "").localeCompare(String(b.title || ""));
-          return sort.value === "new" ? String(b.dateAdded || "").localeCompare(String(a.dateAdded || "")) || t : t;
-        });
-        list.textContent = ""; found.slice(0, limit).forEach(function (r) { list.appendChild(card(r)); });
-        more.hidden = found.length <= limit;
-        count.textContent = "Showing " + Math.min(limit, found.length) + " of " + found.length + " matching tracks (" + rows.length + " total)";
-        if (!found.length) msg("No tracks match your search.");
+        count.textContent = "Showing " + n + " of " + rows.length + " tracks";
+        if (!n) msg("No tracks match your search.");
       }
-      function reset() { limit = PAGE; draw(); }
-      q.addEventListener("input", reset); [src, lic, sort].forEach(function (s) { s.addEventListener("change", reset); });
-      more.addEventListener("click", function () { limit += PAGE; draw(); });
-      draw();
+      q.addEventListener("input", draw); sel.addEventListener("change", draw); draw();
     }).catch(function () { msg("The credits list couldn’t be loaded. Please refresh the page."); });
   }
   function initPage() { renderPlayerCards(); renderDayparts(); renderGenres(); initCredits(); markNav(); render(); }
