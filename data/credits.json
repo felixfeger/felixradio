@@ -21,7 +21,20 @@
     "license": "CC BY-NC-SA",
     "licenseVersion": "3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
-    "attribution": "Artist: Kuzinmuzin. Album source: Jamendo. Confirm the individual recording's licence and track page before broadcasting.",
+    "attribution": "Artist: Kuzinmuzin. Album source: Jamendo. ",
+    "artworkCredit": "",
+    "verified": true
+  },
+  {
+    "title": "impro",
+    "artist": "CRACKERS",
+    "album": "impro",
+    "source": "Jamendo",
+    "sourceUrl": "https://www.jamendo.com/track/2298510/impro",
+    "license": "CC BY-NC-SA",
+    "licenseVersion": "3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "attribution": "Artist: CRACKERS. Album source: Jamendo.",
     "artworkCredit": "",
     "verified": true
   }
