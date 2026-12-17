@@ -26,13 +26,28 @@ window.RADIO = {
     { id: "listen",      label: "Listen live", href: "/listen", cta: true }
   ],
 
-  // Programming blocks, whole hours on a 24-hour clock in the timezone above (24 = midnight).
-  // Provisional: edit freely. The schedule on every page is built from this list.
+  // Programming blocks (provisional). Hours are 24-hour clock in the timezone above; end 24 = midnight.
+  // Edit names, times, and descriptions here. Every page reads from this list.
   dayparts: [
-    { id: "morning-light", name: "Morning Light", start: 4, end: 11, summary: "Light instrumentals, soft piano and acoustic guitar, gentle jazz", feel: "Relaxing background music with an easy start to the day." },
-    { id: "bossa-afternoon", name: "Bossa Nova Afternoon", start: 11, end: 16, summary: "Classic and contemporary bossa nova, Brazilian jazz, Latin-inspired instrumentals", feel: "The home of the station’s bossa nova, relaxed and sunny." },
-    { id: "easy-evenings", name: "Easy Evenings", start: 16, end: 20, summary: "Easy pop, contemporary jazz, mellow vocals, soft instrumentals", feel: "A comfortable mix for the end of the working day." },
-    { id: "after-hours", name: "After Hours", start: 20, end: 24, summary: "Smooth jazz, lounge, mellow vocals, soft bossa nova, contemporary instrumentals", feel: "Low lights and an unhurried lounge mood." },
-    { id: "nightfall", name: "Nightfall", start: 0, end: 4, summary: "Quiet instrumental jazz, gentle piano, acoustic guitar, soft bossa nova", feel: "Calm, atmospheric music for the small hours." }
+    { id: "morning-light", name: "Morning Light", start: 4, end: 11,
+      summary: "Light instrumentals, soft piano, and gentle jazz",
+      description: "A calm, unhurried start to the day with light instrumental music.",
+      sounds: ["Light instrumental music", "Soft piano and acoustic guitar", "Gentle instrumental jazz", "Relaxing background music"] },
+    { id: "bossa-nova-afternoon", name: "Bossa Nova Afternoon", start: 11, end: 16,
+      summary: "Classic and contemporary bossa nova, Brazilian jazz",
+      description: "The heart of the station: bossa nova from the classics to today, with Brazilian jazz and Latin-inspired instrumentals.",
+      sounds: ["Classic bossa nova", "Contemporary bossa nova", "Brazilian jazz", "Relaxed Latin-inspired instrumentals"] },
+    { id: "easy-evenings", name: "Easy Evenings", start: 16, end: 20,
+      summary: "Easy pop, contemporary jazz, and mellow vocals",
+      description: "A warm, easygoing mix for the end of the day, with vocals joining the instrumentals.",
+      sounds: ["Easy pop", "Contemporary jazz", "Mellow vocal music", "Soft instrumental selections"] },
+    { id: "after-hours", name: "After Hours", start: 20, end: 24,
+      summary: "Smooth jazz, lounge, and soft bossa nova",
+      description: "Smooth and low-lit, for winding down the evening.",
+      sounds: ["Smooth jazz", "Lounge music", "Mellow vocal selections", "Soft bossa nova", "Relaxed contemporary instrumentals"] },
+    { id: "nightfall", name: "Nightfall", start: 0, end: 4,
+      summary: "Quiet jazz, gentle piano, and atmospheric instrumentals",
+      description: "Quiet and spacious music for the small hours.",
+      sounds: ["Quiet instrumental jazz", "Gentle piano", "Acoustic guitar", "Soft bossa nova", "Calm, atmospheric instrumental music"] }
   ]
 };
