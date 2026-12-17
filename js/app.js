@@ -163,6 +163,7 @@
       var is = !!now && li.dataset.id === now.id; li.classList.toggle("is-now", is);
       var b = li.querySelector(".dp-now"); if (b) b.hidden = !is;
     });
+    qa("[data-now-block]").forEach(function (n) { n.hidden = !now; if (now) n.textContent = "Scheduled now: " + now.name + " · " + now.summary; });
     qa("[data-la-time]").forEach(function (n) { n.textContent = new Intl.DateTimeFormat("en-US", { timeZone: R.timezone, hour: "numeric", minute: "2-digit" }).format(new Date()); });
   }
   function renderDayparts() {
@@ -178,16 +179,6 @@
     });
     markNow();
   }
-  function renderGenres() {
-    qa("[data-genres]").forEach(function (ul) {
-      ul.textContent = "";
-      R.genres.forEach(function (g) {
-        var li = el("li"), row = el("div", "row"), bar = el("div", "bar"), fill = el("i");
-        row.appendChild(el("span", null, g.label)); row.appendChild(el("span", null, "about " + g.pct + "%"));
-        fill.style.width = g.pct * 3 + "%"; bar.appendChild(fill); li.appendChild(row); li.appendChild(bar); ul.appendChild(li);
-      });
-    });
-  }
   function renderPlayerCards() {
     qa("[data-player-card]").forEach(function (box) {
       if (box.firstChild) return;
@@ -202,7 +193,7 @@
     var list = rootEl.querySelector(".credit-list"), count = rootEl.querySelector(".credit-count"), q = rootEl.querySelector("input"), sel = rootEl.querySelector("select");
     function msg(t) { list.textContent = ""; list.appendChild(el("p", "empty", t)); count.textContent = ""; }
     fetch("/data/credits.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (rows) {
-      if (!Array.isArray(rows) || !rows.length) { rootEl.querySelector(".filters").hidden = true; return msg("Track credits are being added as the music library grows. Check back soon."); }
+      if (!Array.isArray(rows) || !rows.length) { rootEl.querySelector(".filters").hidden = true; return msg("Track credits are being added here as they are added. Check back soon."); }
       var lic = {}; rows.forEach(function (r) { if (r.license) lic[r.license] = 1; });
       Object.keys(lic).sort().forEach(function (l) { var o = el("option", null, l); o.value = l; sel.appendChild(o); });
       function draw() {
@@ -228,7 +219,7 @@
       q.addEventListener("input", draw); sel.addEventListener("change", draw); draw();
     }).catch(function () { msg("The credits list couldn’t be loaded. Please refresh the page."); });
   }
-  function initPage() { renderPlayerCards(); renderDayparts(); renderGenres(); initCredits(); markNav(); render(); }
+  function initPage() { renderPlayerCards(); renderDayparts(); initCredits(); markNav(); render(); }
   setInterval(markNow, 60000);
 
   /* ---------------- Navigation without reloading (keeps one audio stream) ---------------- */
