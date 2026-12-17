@@ -19,14 +19,19 @@
   <div class="wrap" data-credits>
     <div class="filters">
       <label class="sr-only" for="cq">Search by title or artist</label><input id="cq" type="search" placeholder="Search title or artist">
+      <label class="sr-only" for="cs">Filter by source</label><select id="cs"><option value="">All sources</option></select>
       <label class="sr-only" for="cl">Filter by licence</label><select id="cl"><option value="">All licences</option></select>
+      <label class="sr-only" for="co">Sort by</label><select id="co"><option value="az">Title A–Z</option><option value="new">Newest first</option></select>
     </div>
     <p class="note credit-count" role="status"></p>
     <div class="credit-list"><p class="empty">Loading credits…</p></div>
+    <button type="button" class="btn credit-more" hidden>Show more</button>
   </div>
 </section>
 <section class="raised">
   <div class="wrap">
+    <h2>How Felix Radio sources music</h2>
+    <p>Felix Radio is a noncommercial station that uses independently licensed music. Before a track is added automatically, its licence information is checked for the applicable permissions, and the artist and original source are credited. Conditions can differ from track to track.</p>
     <h2>About the licences</h2>
     <p>Tracks on Felix Radio may use different licences, and each track follows its own terms. Licences you may see here:</p>
     <ul class="licences">
