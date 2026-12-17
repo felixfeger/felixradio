@@ -20,7 +20,9 @@ felix-radio/
 │   ├── config.js       STREAM URL, metadata endpoint, nav, dayparts, genre targets
 │   └── app.js          Shell, single audio player, mini-player, page widgets
 └── data/
-    └── credits.json    Track credits (starts empty: no fake entries)
+    └── credits.json    Track credits (written by the automation)
+
+Also: _redirects, docs/, scripts/, tests/, automation/
 ```
 
 ## Deploy (Cloudflare dashboard)
@@ -38,25 +40,8 @@ Local preview: `npx serve` in this folder (it supports the clean URLs like `/lis
 - Now-playing: `metadata` in `js/config.js`. Set `enabled: false` to turn it off. If it can't be read, the site shows "Now playing on Felix Radio".
 - Schedule hours and descriptions: `dayparts` in `js/config.js`.
 
-## Adding music credits
+## Music credits
 
-Add objects to `data/credits.json`:
-
-```json
-[
-  {
-    "title": "Track title",
-    "artist": "Artist or creator",
-    "source": "Jamendo",
-    "sourceUrl": "https://...",
-    "license": "CC BY-NC-SA",
-    "licenseVersion": "3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
-    "attribution": "Required attribution statement",
-    "artworkCredit": "",
-    "verified": false
-  }
-]
-```
-
-Set `"verified": true` only after you have checked the licence on the source page. Unverified tracks are labelled "Licence not yet verified" on the site.
+`data/credits.json` is updated by the music automation through `scripts/publish_credits.py`; don't add tracks by hand.
+Setup, manifest format and troubleshooting: [docs/FELIX_RADIO_GUIDE.md](docs/FELIX_RADIO_GUIDE.md).
+Test: `python3 tests/test_publish.py`
