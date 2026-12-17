@@ -1,42 +1,41 @@
-[
-  {
-    "title": "Soft & Slow 2 (Full Album)",
-    "artist": "Löhstana David",
-    "album": "Soft & Slow 2",
-    "source": "Jamendo",
-    "sourceUrl": "https://www.jamendo.com/album/112591/soft-and-slow-2",
-    "license": "CC BY-NC-SA",
-    "licenseVersion": "3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
-    "attribution": "“Soft & Slow 2” by Löhstana David. Full album sourced from Jamendo. Licensed under CC BY-NC-SA 3.0. See the album page for creator and track information.",
     "artworkCredit": "",
     "verified": true
   },
   {
-    "title": "Bossa Nova Beat",
-    "artist": "Kuzinmuzin",
-    "album": "Bossa Nova Beat",
+    "title": "Popsa Nova",
+    "artist": "Igor Aleksandriuk (Ігор Александрюк)",
     "source": "Jamendo",
-    "sourceUrl": "https://www.jamendo.com/album/264216/bossa-nova-beat",
+    "sourceUrl": "https://www.jamendo.com/track/547723/popsa-nova",
     "license": "CC BY-NC-SA",
     "licenseVersion": "3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
-    "attribution": "Artist: Kuzinmuzin. Album source: Jamendo.",
+    "attribution": "“Popsa Nova” by Igor Aleksandriuk (Ігор Александрюк). Source: Jamendo. Licensed under CC BY-NC-SA 3.0.",
     "artworkCredit": "",
     "verified": true
   },
   {
-    "title": "impro",
-    "artist": "CRACKERS",
-    "album": "impro",
+    "title": "Stuffbox",
+    "artist": "Igor Aleksandriuk (Ігор Александрюк)",
     "source": "Jamendo",
-    "sourceUrl": "https://www.jamendo.com/track/2298510/impro",
+    "sourceUrl": "https://www.jamendo.com/track/547724/stuffbox",
     "license": "CC BY-NC-SA",
     "licenseVersion": "3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
-    "attribution": "Artist: CRACKERS. Album source: Jamendo.",
+    "attribution": "“Stuffbox” by Igor Aleksandriuk (Ігор Александрюк). Source: Jamendo. Licensed under CC BY-NC-SA 3.0.",
     "artworkCredit": "",
     "verified": true
   },
   {
-    "title": "January Summer",
+    "title": "Cinematic, Spiritual, Holiday and Relaxation (Full Album)",
+    "artist": "Andy Blackwood",
+    "album": "Cinematic, Spiritual, Holiday and Relaxation",
+    "source": "Jamendo",
+    "sourceUrl": "https://www.jamendo.com/album/146700/cinematic-spiritual-holiday-and-relaxation",
+    "license": "CC BY-NC-SA",
+    "licenseVersion": "3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "attribution": "“Cinematic, Spiritual, Holiday and Relaxation” by Andy Blackwood. Full album sourced from Jamendo. Licensed under CC BY-NC-SA 3.0. See the album page for creator and track information.",
+    "artworkCredit": "",
+    "verified": true
+  }
+]
