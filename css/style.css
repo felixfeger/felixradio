@@ -117,19 +117,12 @@ body[data-page=listen] .mini,html:is([data-player=idle],[data-player=stopped],[d
 /* Programming */
 .dayparts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .daypart{display:grid;grid-template-columns:170px 1fr;gap:20px;border:1px solid var(--line);background:var(--bg);padding:18px 22px;position:relative}
-.daypart.is-now{border-color:var(--teal);box-shadow:inset 4px 0 0 var(--teal)}
+.daypart.is-now{border-color:var(--teal)}
 .dp-time{font-weight:600;color:var(--teal-deep)}
 .daypart h3{font-size:1.1rem;margin:0 0 2px}.daypart p{margin:0;color:var(--ink-soft);font-size:.95rem}
 .dp-now{display:inline-block;margin-left:8px;font:600 .8rem var(--font-body);color:var(--on-teal);background:var(--teal);border-radius:999px;padding:1px 10px;vertical-align:middle}
 .dp-feel{margin-top:6px!important;font-style:italic}
 @media (max-width:640px){.daypart{grid-template-columns:1fr;gap:4px}}
-
-/* About: genre bars */
-.genres{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.genres .row{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:4px}
-.bar{height:8px;background:var(--bg-raised);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--teal);width:0}
-.note{font-size:.88rem;color:var(--ink-soft)}
 
 /* Credits */
 .filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
@@ -153,3 +146,13 @@ body[data-page=listen] .mini,html:is([data-player=idle],[data-player=stopped],[d
 
 /* Small helpers (classes instead of inline styles, so the CSP stays strict) */
 .center{text-align:center}.center-p{margin:0 auto 24px}.gap-top{margin-top:56px}.gap-top-sm{margin-top:20px}
+
+/* Current programming block + sound chips */
+.now-block{max-width:520px;margin:24px auto 0;padding:16px 22px;text-align:left;background:var(--bg-raised);border-left:4px solid var(--amber)}
+.now-block:empty{display:none}
+.now-label{margin:0;font:600 .85rem var(--font-body);color:var(--ink-soft)}
+.now-name{margin:2px 0 0;font-size:1.35rem}.now-time{margin:0;color:var(--teal-deep);font-weight:600;font-size:.95rem}
+.now-summary{margin:6px 0 8px;color:var(--ink-soft)}.now-link{font-weight:600;font-size:.95rem}
+.sounds{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sounds li{background:var(--bg-raised);border:1px solid var(--line);border-radius:999px;padding:3px 14px;font-size:.88rem;color:var(--ink)}
+.daypart.is-now{box-shadow:inset 4px 0 0 var(--amber)}
